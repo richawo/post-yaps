@@ -1,0 +1,11 @@
+{
+  "name": "post-yaps",
+  "version": "1.0.0",
+  "description": "Connect an agent to Post Yaps to draft posts, attach media, ask a person to review, schedule the approved revision and read per-account results on LinkedIn, X, TikTok, Instagram, YouTube and six more networks. Requires a Post Yaps account; drafting and publishing need a trial or a paid plan.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "post-yaps": {
+      "httpUrl": "https://post.yaps.ai/mcp"
+    }
+  }
+}

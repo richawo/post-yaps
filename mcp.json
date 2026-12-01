@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "post-yaps": {
+      "url": "https://post.yaps.ai/mcp"
+    }
+  }
+}
