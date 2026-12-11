@@ -1,0 +1,476 @@
+{
+  "DELETE /webhooks/{id}": {
+    "resource": "webhooks",
+    "method": "delete",
+    "keyed": false,
+    "query": false,
+    "body": null,
+    "summary": "Delete a webhook"
+  },
+  "GET /allowance/forecast": {
+    "resource": "allowance",
+    "method": "forecast",
+    "keyed": false,
+    "query": false,
+    "body": null,
+    "summary": "This month\u2019s posts: plan, used, in flight and already scheduled before the reset, X weighted"
+  },
+  "GET /captions/usage": {
+    "resource": "captions",
+    "method": "usage",
+    "keyed": false,
+    "query": false,
+    "body": null,
+    "summary": "Read brand and shared owner daily caption allowances"
+  },
+  "GET /channels": {
+    "resource": "channels",
+    "method": "list",
+    "keyed": false,
+    "query": false,
+    "body": null,
+    "summary": "Connected accounts and whether each needs reconnecting"
+  },
+  "GET /channels/{id}/feed": {
+    "resource": "channels",
+    "method": "feed",
+    "keyed": false,
+    "query": true,
+    "body": null,
+    "summary": "Posts published to one account through Post Yaps, newest first, with their latest metrics"
+  },
+  "GET /channels/{id}/pinterest-boards": {
+    "resource": "channels",
+    "method": "pinterestBoards",
+    "keyed": false,
+    "query": true,
+    "body": null,
+    "summary": "List available public Pinterest boards without publishing"
+  },
+  "GET /channels/{id}/settings": {
+    "resource": "channels",
+    "method": "settings",
+    "keyed": false,
+    "query": false,
+    "body": null,
+    "summary": "Account settings, including the live TikTok handle (live.creatorUsername) and available audiences"
+  },
+  "GET /deliveries/{id}": {
+    "resource": "deliveries",
+    "method": "get",
+    "keyed": false,
+    "query": false,
+    "body": null,
+    "summary": "Read one exact delivery state, time and retained outcome"
+  },
+  "GET /insights": {
+    "resource": "insights",
+    "method": "get",
+    "keyed": false,
+    "query": true,
+    "body": null,
+    "summary": "Delivery analytics or a CSV report for 7 days to five years"
+  },
+  "GET /insights/history": {
+    "resource": "insights",
+    "method": "history",
+    "keyed": false,
+    "query": true,
+    "body": null,
+    "summary": "Read timestamped cumulative observations for a published delivery"
+  },
+  "GET /media": {
+    "resource": "media",
+    "method": "list",
+    "keyed": false,
+    "query": true,
+    "body": null,
+    "summary": "Read library or retained trash, with filters and exact IDs"
+  },
+  "GET /media/ai-usage": {
+    "resource": "media",
+    "method": "aiUsage",
+    "keyed": false,
+    "query": false,
+    "body": null,
+    "summary": "Read brand and shared owner daily AI image successful-use and attempt allowances"
+  },
+  "GET /media/{id}/file": {
+    "resource": "media",
+    "method": "download",
+    "keyed": false,
+    "query": false,
+    "body": null,
+    "summary": "Download private media bytes"
+  },
+  "GET /onboarding/brand": {
+    "resource": "setup",
+    "method": "brand",
+    "keyed": false,
+    "query": true,
+    "body": null,
+    "summary": "Read a public website for brand name, description, colours, logo and linked accounts"
+  },
+  "GET /posting-queue": {
+    "resource": "postingQueue",
+    "method": "get",
+    "keyed": false,
+    "query": false,
+    "body": null,
+    "summary": "Read the saved ordered backlog and current draft-reference states"
+  },
+  "GET /posts": {
+    "resource": "posts",
+    "method": "list",
+    "keyed": false,
+    "query": true,
+    "body": null,
+    "summary": "List drafts and deliveries with filters and cursors"
+  },
+  "GET /posts/{id}": {
+    "resource": "posts",
+    "method": "get",
+    "keyed": false,
+    "query": false,
+    "body": null,
+    "summary": "Read a post with its current revision"
+  },
+  "GET /posts/{id}/analytics": {
+    "resource": "posts",
+    "method": "analytics",
+    "keyed": false,
+    "query": false,
+    "body": null,
+    "summary": "Latest retained delivery metrics for one post (up to 100 entries)"
+  },
+  "GET /posts/{id}/preflight": {
+    "resource": "posts",
+    "method": "preflight",
+    "keyed": false,
+    "query": false,
+    "body": null,
+    "summary": "Issues that would block scheduling"
+  },
+  "GET /progress": {
+    "resource": "progress",
+    "method": "get",
+    "keyed": false,
+    "query": true,
+    "body": null,
+    "summary": "Weekly goals, posting streak, level and badges"
+  },
+  "GET /reviews": {
+    "resource": "reviews",
+    "method": "list",
+    "keyed": false,
+    "query": true,
+    "body": null,
+    "summary": "Read workspace revision reviews and owner decisions"
+  },
+  "GET /rhythms": {
+    "resource": "rhythms",
+    "method": "list",
+    "keyed": false,
+    "query": false,
+    "body": null,
+    "summary": "Read saved weekly posting rhythms with revision and archive state"
+  },
+  "GET /rhythms/{id}/preview": {
+    "resource": "rhythms",
+    "method": "preview",
+    "keyed": false,
+    "query": true,
+    "body": null,
+    "summary": "Preview draft times from a saved rhythm without changing content or scheduling"
+  },
+  "GET /setup": {
+    "resource": "setup",
+    "method": "get",
+    "keyed": false,
+    "query": false,
+    "body": null,
+    "summary": "Setup steps, the next step and who must do it, plan state, connected accounts and networks that can be connected"
+  },
+  "GET /setup/connect": {
+    "resource": "setup",
+    "method": "connectLink",
+    "keyed": false,
+    "query": true,
+    "body": null,
+    "summary": "One link that takes the workspace owner through connecting up to 8 networks"
+  },
+  "GET /stock": {
+    "resource": "stock",
+    "method": "search",
+    "keyed": false,
+    "query": true,
+    "body": null,
+    "summary": "Search reported stock-photo results from Openverse"
+  },
+  "GET /webhooks": {
+    "resource": "webhooks",
+    "method": "list",
+    "keyed": false,
+    "query": false,
+    "body": null,
+    "summary": "List webhooks"
+  },
+  "GET /webhooks/{id}/deliveries": {
+    "resource": "webhooks",
+    "method": "deliveries",
+    "keyed": false,
+    "query": false,
+    "body": null,
+    "summary": "Read the 25 most recent events sent to one webhook, with attempts and outcomes"
+  },
+  "GET /workspace": {
+    "resource": "workspace",
+    "method": "get",
+    "keyed": false,
+    "query": false,
+    "body": null,
+    "summary": "Orientation: workspace, key permissions, policy, accounts with platform rules, limits and workflow"
+  },
+  "POST /allowance/forecast": {
+    "resource": "allowance",
+    "method": "forecastChange",
+    "keyed": false,
+    "query": false,
+    "body": "json",
+    "summary": "Forecast what scheduling drafts or a new post would add to this month\u2019s posts"
+  },
+  "POST /captions/assist": {
+    "resource": "captions",
+    "method": "assist",
+    "keyed": false,
+    "query": false,
+    "body": "json",
+    "summary": "Draft, rewrite or shorten a caption proposal; never saves or publishes"
+  },
+  "POST /deliveries/{id}/cancel": {
+    "resource": "deliveries",
+    "method": "cancel",
+    "keyed": false,
+    "query": false,
+    "body": null,
+    "summary": "Cancel a delivery that has not been submitted"
+  },
+  "POST /deliveries/{id}/reschedule": {
+    "resource": "deliveries",
+    "method": "reschedule",
+    "keyed": false,
+    "query": false,
+    "body": "json",
+    "summary": "Move one scheduled delivery before submission, preserving its frozen content"
+  },
+  "POST /media": {
+    "resource": "media",
+    "method": "startUpload",
+    "keyed": false,
+    "query": false,
+    "body": "json",
+    "summary": "Start a multipart upload (videos and large files)"
+  },
+  "POST /media/from-url": {
+    "resource": "media",
+    "method": "fromUrl",
+    "keyed": false,
+    "query": false,
+    "body": "json",
+    "summary": "Import a JPEG, PNG or WebP image (up to 20 MiB) or an MP4 video (up to 512 MiB) from a public https URL"
+  },
+  "POST /media/generate": {
+    "resource": "media",
+    "method": "generate",
+    "keyed": false,
+    "query": false,
+    "body": "json",
+    "summary": "Generate an AI image (portrait, story or square) into the media library; 20 per workspace per day"
+  },
+  "POST /media/{id}/complete": {
+    "resource": "media",
+    "method": "completeUpload",
+    "keyed": false,
+    "query": false,
+    "body": null,
+    "summary": "Finish and verify a multipart upload"
+  },
+  "POST /media/{id}/restore": {
+    "resource": "media",
+    "method": "restore",
+    "keyed": false,
+    "query": false,
+    "body": "json",
+    "summary": "Restore one retained file before purge starts",
+    "emptyBody": true
+  },
+  "POST /media/{id}/trash": {
+    "resource": "media",
+    "method": "trash",
+    "keyed": false,
+    "query": false,
+    "body": "json",
+    "summary": "Move one unused ready file to seven-day recoverable trash",
+    "emptyBody": true
+  },
+  "POST /posts": {
+    "resource": "posts",
+    "method": "create",
+    "keyed": true,
+    "query": false,
+    "body": "json",
+    "summary": "Create a draft from a full content document (advanced)"
+  },
+  "POST /posts/feed-import": {
+    "resource": "posts",
+    "method": "feedImport",
+    "keyed": true,
+    "query": false,
+    "body": "json",
+    "summary": "Import selected articles and optionally append new drafts to the saved backlog"
+  },
+  "POST /posts/import": {
+    "resource": "posts",
+    "method": "import",
+    "keyed": true,
+    "query": false,
+    "body": "json",
+    "summary": "Create up to 50 drafts atomically"
+  },
+  "POST /posts/plan": {
+    "resource": "posts",
+    "method": "plan",
+    "keyed": true,
+    "query": false,
+    "body": "json",
+    "summary": "Save or explicitly clear planned draft times (does not schedule)"
+  },
+  "POST /posts/quick": {
+    "resource": "posts",
+    "method": "quick",
+    "keyed": true,
+    "query": false,
+    "body": "json",
+    "summary": "Create a draft from a caption and channel ids; returns issues and next steps"
+  },
+  "POST /posts/quick-batch": {
+    "resource": "posts",
+    "method": "quickBatch",
+    "keyed": true,
+    "query": false,
+    "body": "json",
+    "summary": "Create up to 20 drafts atomically, each like /posts/quick"
+  },
+  "POST /posts/schedule-batch": {
+    "resource": "posts",
+    "method": "scheduleBatch",
+    "keyed": true,
+    "query": false,
+    "body": "json",
+    "summary": "Schedule up to 20 drafts atomically. Needs the user\u2019s explicit approval."
+  },
+  "POST /posts/{id}/archive": {
+    "resource": "posts",
+    "method": "archive",
+    "keyed": false,
+    "query": false,
+    "body": "json",
+    "summary": "Archive one saved draft at its exact revision"
+  },
+  "POST /posts/{id}/queue": {
+    "resource": "posts",
+    "method": "queue",
+    "keyed": true,
+    "query": false,
+    "body": "json",
+    "summary": "Add to queue: schedule one draft at the next free rhythm slot. Needs the user\u2019s explicit approval."
+  },
+  "POST /posts/{id}/restore": {
+    "resource": "posts",
+    "method": "restore",
+    "keyed": false,
+    "query": false,
+    "body": "json",
+    "summary": "Restore one archived post as an undated draft at its exact revision"
+  },
+  "POST /posts/{id}/review": {
+    "resource": "posts",
+    "method": "requestReview",
+    "keyed": false,
+    "query": false,
+    "body": "json",
+    "summary": "Request human owner review of the exact current draft revision"
+  },
+  "POST /posts/{id}/schedule": {
+    "resource": "posts",
+    "method": "schedule",
+    "keyed": true,
+    "query": false,
+    "body": "json",
+    "summary": "Schedule one draft at its saved time. Needs the user\u2019s explicit approval."
+  },
+  "POST /rhythms/{id}/archive": {
+    "resource": "rhythms",
+    "method": "archive",
+    "keyed": false,
+    "query": false,
+    "body": "json",
+    "summary": "Archive or restore a saved rhythm at its exact revision"
+  },
+  "POST /webhooks": {
+    "resource": "webhooks",
+    "method": "create",
+    "keyed": false,
+    "query": false,
+    "body": "json",
+    "summary": "Register a webhook for delivery outcomes and account changes; returns a signing secret once"
+  },
+  "POST /webhooks/{id}/test": {
+    "resource": "webhooks",
+    "method": "test",
+    "keyed": false,
+    "query": false,
+    "body": null,
+    "summary": "Send a signed webhook.test event to one webhook now and return the result"
+  },
+  "PUT /media/{id}/parts/{number}": {
+    "resource": "media",
+    "method": "uploadPart",
+    "keyed": false,
+    "query": false,
+    "body": "bytes",
+    "summary": "Upload one binary part using the returned chunkSize"
+  },
+  "PUT /onboarding": {
+    "resource": "setup",
+    "method": "saveAnswers",
+    "keyed": false,
+    "query": false,
+    "body": "json",
+    "summary": "Save what the user told you about how they want to use Post Yaps"
+  },
+  "PUT /posting-queue": {
+    "resource": "postingQueue",
+    "method": "save",
+    "keyed": true,
+    "query": false,
+    "body": "json",
+    "summary": "Explicitly replace up to 20 ordered undated draft references"
+  },
+  "PUT /posts/{id}": {
+    "resource": "posts",
+    "method": "update",
+    "keyed": false,
+    "query": false,
+    "body": "json",
+    "summary": "Replace a draft at its current revision (include revision in the body)"
+  },
+  "PUT /rhythms/{id}": {
+    "resource": "rhythms",
+    "method": "save",
+    "keyed": false,
+    "query": false,
+    "body": "json",
+    "summary": "Create or edit a saved weekly posting rhythm at its current revision"
+  }
+}
