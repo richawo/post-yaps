@@ -1,0 +1,56 @@
+{
+  "name": "post-yaps",
+  "version": "0.1.0",
+  "description": "Official TypeScript client and command-line tool for Post Yaps: draft, schedule and publish social posts to 11 networks from code or an AI agent.",
+  "license": "MIT",
+  "homepage": "https://post.yaps.ai/docs/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/richawo/post-yaps.git",
+    "directory": "typescript"
+  },
+  "bugs": {
+    "url": "https://github.com/richawo/post-yaps/issues"
+  },
+  "keywords": [
+    "post-yaps",
+    "social-media",
+    "scheduler",
+    "social-media-api",
+    "tiktok",
+    "instagram",
+    "linkedin",
+    "x",
+    "mcp",
+    "ai-agents",
+    "sdk",
+    "cli"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@hey-api/openapi-ts": "0.99.0",
+    "@types/bun": "^1.2.17",
+    "typescript": "5.9.2"
+  }
+}

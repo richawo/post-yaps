@@ -1,0 +1,63 @@
+# post-yaps
+
+The official TypeScript client for the [Post Yaps API](https://post.yaps.ai/docs/). Plan, create and schedule social posts across connected accounts. It works in Node 20+, Bun, Deno, Cloudflare Workers and other runtimes with `fetch` and Web Crypto. It has no runtime dependencies.
+
+```bash
+npm install post-yaps
+```
+
+```ts
+import { PostYaps } from "post-yaps";
+
+const postYaps = new PostYaps({ apiKey: process.env.POST_YAPS_API_KEY });
+
+const { channels } = await postYaps.channels.list();
+const draft = await postYaps.posts.quick({
+  caption: "Dark mode is here.",
+  channelIds: [channels[0].id],
+  scheduledAt: "2026-11-03T09:00:00Z",
+});
+
+if (draft.issues.length === 0) {
+  // Scheduling publishes to real accounts. Get the user's explicit approval first.
+  await postYaps.posts.schedule(draft.post.id, { revision: draft.post.revision });
+}
+```
+
+Create a key in Post Yaps under **Settings → Automation access**. `new PostYaps()` reads `POST_YAPS_API_KEY` when you omit `apiKey`.
+
+## Retries and idempotency
+
+Calls that create or schedule (`posts.quick`, `posts.create`, `posts.schedule`, `posts.plan` and the batch versions) send a fresh `Idempotency-Key` automatically. The client retries rate limits (honouring `Retry-After`), server errors and network failures only for reads and for these keyed calls, reusing the same key so the server returns the original result instead of creating a duplicate. Calls that spend quota, such as `captions.assist` and `media.generate`, are never retried automatically.
+
+If you lose a response, retry with the key from the error:
+
+```ts
+import { PostYapsError } from "post-yaps";
+
+try {
+  await postYaps.posts.schedule(id, { revision });
+} catch (error) {
+  if (error instanceof PostYapsError) console.log(error.status, error.message, error.issues, error.idempotencyKey);
+}
+```
+
+## Webhooks
+
+```ts
+import { verifyWebhook } from "post-yaps";
+
+export async function handle(request: Request) {
+  const event = await verifyWebhook(await request.text(), request.headers, process.env.POST_YAPS_WEBHOOK_SECRET!);
+  if (event.type === "delivery.published") console.log(event.data.remoteUrl);
+  return new Response(null, { status: 204 });
+}
+```
+
+`verifyWebhook` checks the `Post-Yaps-Signature` HMAC and rejects timestamps more than five minutes old. Delivery is at least once, so deduplicate on the `Post-Yaps-Delivery` header.
+
+## Everything else
+
+Each resource (`workspace`, `channels`, `posts`, `deliveries`, `reviews`, `rhythms`, `postingQueue`, `media`, `stock`, `captions`, `insights`, `progress`, `webhooks`) mirrors the [API reference](https://post.yaps.ai/docs/reference/). `media.upload(file, { width, height })` runs the whole multipart upload. Request and response types are exported by name, for example `Post`, `Delivery` and `QuickPostResult`.
+
+This client is generated from the [OpenAPI contract](https://post.yaps.ai/api/v1/openapi.json). Versions stay `0.x` while response types are still being added to every operation.
