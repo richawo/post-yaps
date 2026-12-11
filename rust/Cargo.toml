@@ -2,7 +2,7 @@
 name = "post-yaps"
 version = "0.1.0"
 edition = "2021"
-rust-version = "1.80"
+rust-version = "1.89"
 description = "Official Rust client for Post Yaps: draft, schedule and publish social posts to LinkedIn, X, TikTok, Instagram, Pinterest, YouTube and more."
 license = "MIT"
 homepage = "https://post.yaps.ai/docs/"
