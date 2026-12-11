@@ -1,0 +1,142 @@
+name: Release
+
+# Push a tag like v0.1.0 after bumping the version in typescript/package.json,
+# typescript/src/version.ts, python/pyproject.toml and python/src/post_yaps/__init__.py.
+#
+# npm and PyPI use trusted publishing (OIDC from this workflow), so no registry
+# token is stored anywhere and npm attaches a provenance statement. Standalone
+# binaries go to the GitHub release, where Homebrew and install.sh fetch them.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: ./.github/workflows/ci.yml
+
+  versions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Tag matches every version
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          npm_version=$(node -p "require('./typescript/package.json').version")
+          cli_version=$(grep -o '"[0-9][^"]*"' typescript/src/version.ts | tr -d '"')
+          py_version=$(grep -m1 '^version' python/pyproject.toml | cut -d'"' -f2)
+          py_module=$(grep -m1 '__version__' python/src/post_yaps/__init__.py | cut -d'"' -f2)
+          echo "tag=$tag npm=$npm_version cli=$cli_version pypi=$py_version module=$py_module"
+          test "$tag" = "$npm_version" && test "$tag" = "$cli_version" && test "$tag" = "$py_version" && test "$tag" = "$py_module"
+
+  binaries:
+    needs: [check, versions]
+    strategy:
+      matrix:
+        include:
+          # macOS binaries are built on macOS so they carry a valid ad-hoc signature.
+          - { os: macos-latest, target: bun-darwin-arm64, name: darwin-arm64 }
+          - { os: macos-latest, target: bun-darwin-x64, name: darwin-x64 }
+          - { os: ubuntu-latest, target: bun-linux-x64, name: linux-x64 }
+          - { os: ubuntu-latest, target: bun-linux-arm64, name: linux-arm64 }
+          - { os: ubuntu-latest, target: bun-windows-x64, name: windows-x64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: '1.2.17'
+      - name: Compile
+        working-directory: typescript
+        run: |
+          exe=post-yaps; [ "${{ matrix.name }}" = windows-x64 ] && exe=post-yaps.exe
+          bun build src/cli.ts --compile --minify --target=${{ matrix.target }} --outfile "out/$exe"
+          if [ "${{ matrix.name }}" = darwin-arm64 ]; then codesign --verify "out/$exe" && "out/$exe" --version; fi
+          if [ "${{ matrix.name }}" = linux-x64 ]; then "out/$exe" --version; fi
+          cp ../LICENSE out/
+          mkdir -p ../dist
+          if [ "${{ matrix.name }}" = windows-x64 ]; then
+            (cd out && zip -q "../../dist/post-yaps-${{ matrix.name }}.zip" "$exe" LICENSE)
+          else
+            tar -czf "../dist/post-yaps-${{ matrix.name }}.tar.gz" -C out "$exe" LICENSE
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: binary-${{ matrix.name }}
+          path: dist/*
+
+  publish-npm:
+    needs: [check, versions]
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+      # Trusted publishing needs npm 11.5.1 or later.
+      - run: npm install -g npm@11.20.0
+      - working-directory: typescript
+        run: |
+          npm ci
+          npm run build
+          npm publish --access public
+
+  publish-pypi:
+    needs: [check, versions]
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+      - run: uv build
+        working-directory: python
+      - uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2
+        with:
+          packages-dir: python/dist
+
+  github-release:
+    needs: binaries
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: binary-*
+          path: dist
+          merge-multiple: true
+      - name: Checksums, release and Homebrew formula
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist && sha256sum post-yaps-* > checksums.txt && cat checksums.txt && cd ..
+          gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --generate-notes --verify-tag
+          node scripts/homebrew-formula.mjs "${GITHUB_REF_NAME#v}" dist/checksums.txt > post-yaps.rb
+          {
+            echo '### Homebrew formula'
+            echo 'Copy to Formula/post-yaps.rb in richawo/homebrew-tap, or let the next step push it.'
+            echo '```ruby'; cat post-yaps.rb; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Update the Homebrew tap
+        env:
+          TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+        run: |
+          if [ -z "$TAP_TOKEN" ]; then echo "No HOMEBREW_TAP_TOKEN; formula is in the job summary."; exit 0; fi
+          git clone --depth 1 "https://x-access-token:${TAP_TOKEN}@github.com/richawo/homebrew-tap.git" tap
+          mkdir -p tap/Formula && cp post-yaps.rb tap/Formula/post-yaps.rb
+          cd tap
+          git config user.name "post-yaps release"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula/post-yaps.rb
+          git diff --cached --quiet || git commit -m "post-yaps ${GITHUB_REF_NAME#v}" && git push
