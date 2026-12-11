@@ -7,7 +7,6 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { imageSize } from "./cli/media.js";
 import { VERSION } from "./version.js";
-import pkg from "../package.json";
 
 type Seen = { method: string; path: string; body: unknown; headers: Headers };
 const seen: Seen[] = [];
@@ -135,5 +134,5 @@ test("reads image sizes from JPEG and WebP headers", () => {
 });
 
 test("the compiled-in version matches package.json", () => {
-  expect(VERSION).toBe(pkg.version);
+  expect(VERSION).toBe(JSON.parse(readFileSync(join(import.meta.dir, "..", "package.json"), "utf8")).version);
 });
