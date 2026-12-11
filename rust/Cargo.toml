@@ -1,0 +1,29 @@
+[package]
+name = "post-yaps"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+description = "Official Rust client for Post Yaps: draft, schedule and publish social posts to LinkedIn, X, TikTok, Instagram, Pinterest, YouTube and more."
+license = "MIT"
+homepage = "https://post.yaps.ai/docs/"
+documentation = "https://docs.rs/post-yaps"
+repository = "https://github.com/richawo/post-yaps"
+readme = "README.md"
+keywords = ["social-media", "scheduler", "tiktok", "instagram", "api"]
+categories = ["api-bindings", "web-programming::http-client"]
+include = ["src/**/*.rs", "README.md", "LICENSE"]
+
+[lib]
+name = "post_yaps"
+
+[dependencies]
+reqwest = { version = "0.13", default-features = false, features = ["rustls"] }
+serde_json = "1"
+hmac = "0.13"
+sha2 = "0.11"
+hex = "0.4"
+uuid = { version = "1", features = ["v4"] }
+tokio = { version = "1", features = ["time"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "io-util", "time"] }
