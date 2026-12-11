@@ -1,0 +1,26 @@
+{
+    "name": "yaps/post-yaps",
+    "description": "Official PHP client for Post Yaps: draft, schedule and publish social posts to LinkedIn, X, TikTok, Instagram, Pinterest, YouTube and more.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["post-yaps", "social-media", "scheduler", "social-media-api", "tiktok", "instagram", "linkedin", "sdk"],
+    "homepage": "https://post.yaps.ai/docs/",
+    "support": {
+        "issues": "https://github.com/richawo/post-yaps/issues",
+        "email": "support@yaps.ai",
+        "docs": "https://post.yaps.ai/docs/reference/"
+    },
+    "require": {
+        "php": ">=8.1",
+        "ext-curl": "*",
+        "ext-json": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "PostYaps\\": "php/src/"
+        }
+    },
+    "scripts": {
+        "test": "php php/tests/run.php"
+    }
+}

@@ -1,0 +1,15 @@
+# Keep the Composer download to the PHP client: Packagist installs from GitHub's archive of a tag.
+/typescript export-ignore
+/python export-ignore
+/n8n export-ignore
+/go export-ignore
+/ruby export-ignore
+/rust export-ignore
+/dotnet export-ignore
+/skills export-ignore
+/assets export-ignore
+/scripts export-ignore
+/.github export-ignore
+/.claude-plugin export-ignore
+/.cursor-plugin export-ignore
+/php/tests export-ignore
