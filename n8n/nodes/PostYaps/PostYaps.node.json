@@ -1,0 +1,18 @@
+{
+	"node": "n8n-nodes-post-yaps.postYaps",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Marketing & Content"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://post.yaps.ai/docs/authentication/"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/richawo/post-yaps/tree/main/n8n#readme"
+			}
+		]
+	}
+}

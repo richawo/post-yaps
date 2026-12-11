@@ -28,8 +28,9 @@ jobs:
           cli_version=$(grep -o '"[0-9][^"]*"' typescript/src/version.ts | tr -d '"')
           py_version=$(grep -m1 '^version' python/pyproject.toml | cut -d'"' -f2)
           py_module=$(grep -m1 '__version__' python/src/post_yaps/__init__.py | cut -d'"' -f2)
-          echo "tag=$tag npm=$npm_version cli=$cli_version pypi=$py_version module=$py_module"
-          test "$tag" = "$npm_version" && test "$tag" = "$cli_version" && test "$tag" = "$py_version" && test "$tag" = "$py_module"
+          n8n_version=$(node -p "require('./n8n/package.json').version")
+          echo "tag=$tag npm=$npm_version cli=$cli_version pypi=$py_version module=$py_module n8n=$n8n_version"
+          test "$tag" = "$npm_version" && test "$tag" = "$cli_version" && test "$tag" = "$py_version" && test "$tag" = "$py_module" && test "$tag" = "$n8n_version"
 
   binaries:
     needs: [check, versions]
@@ -87,6 +88,30 @@ jobs:
           npm ci
           npm run build
           npm publish --access public
+
+  # n8n requires community nodes to be published from GitHub Actions with provenance.
+  publish-n8n:
+    needs: [check, versions]
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+      - run: npm install -g npm@11.20.0
+      - working-directory: n8n
+        env:
+          RELEASE_MODE: '1'
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+          npm publish --access public --provenance
 
   publish-pypi:
     needs: [check, versions]

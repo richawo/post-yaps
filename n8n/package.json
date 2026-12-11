@@ -1,0 +1,58 @@
+{
+	"name": "n8n-nodes-post-yaps",
+	"version": "0.1.0",
+	"description": "n8n node for Post Yaps: draft, schedule and publish social posts to LinkedIn, X, TikTok, Instagram, Pinterest, YouTube and more.",
+	"license": "MIT",
+	"homepage": "https://post.yaps.ai/docs/",
+	"keywords": [
+		"n8n-community-node-package",
+		"post-yaps",
+		"social-media",
+		"scheduler",
+		"tiktok",
+		"instagram",
+		"linkedin"
+	],
+	"author": {
+		"name": "Yaps",
+		"email": "support@yaps.ai"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/richawo/post-yaps.git",
+		"directory": "n8n"
+	},
+	"bugs": {
+		"url": "https://github.com/richawo/post-yaps/issues"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/PostYapsApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/PostYaps/PostYaps.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "1.5.5",
+		"eslint": "9.32.0",
+		"n8n-workflow": "3.5.3",
+		"prettier": "3.6.2",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
