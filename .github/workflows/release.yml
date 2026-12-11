@@ -85,6 +85,7 @@ jobs:
       - run: npm install -g npm@11.20.0
       - working-directory: typescript
         run: |
+          if [ -n "$(npm view "post-yaps@${GITHUB_REF_NAME#v}" version 2>/dev/null)" ]; then echo "post-yaps ${GITHUB_REF_NAME#v} is already on npm"; exit 0; fi
           npm ci
           npm run build
           npm publish --access public
@@ -108,6 +109,7 @@ jobs:
         env:
           RELEASE_MODE: '1'
         run: |
+          if [ -n "$(npm view "n8n-nodes-post-yaps@${GITHUB_REF_NAME#v}" version 2>/dev/null)" ]; then echo "n8n-nodes-post-yaps ${GITHUB_REF_NAME#v} is already on npm"; exit 0; fi
           npm ci
           npm run lint
           npm run build
