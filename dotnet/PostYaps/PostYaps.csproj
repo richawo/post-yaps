@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PackageId>PostYaps</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Yaps</Authors>
+    <Description>Official .NET client for Post Yaps: draft, schedule and publish social posts to LinkedIn, X, TikTok, Instagram, Pinterest, YouTube and more.</Description>
+    <PackageTags>post-yaps;social-media;scheduler;tiktok;instagram;linkedin;api;sdk</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://post.yaps.ai/docs/</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/richawo/post-yaps</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../README.md" Pack="true" PackagePath="/" />
+    <InternalsVisibleTo Include="PostYaps.Tests" />
+  </ItemGroup>
+
+</Project>
