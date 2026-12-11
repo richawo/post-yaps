@@ -35,6 +35,9 @@
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "bin": {
+    "post-yaps": "dist/cli.js"
+  },
   "files": [
     "dist",
     "README.md"
@@ -44,13 +47,15 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && chmod +x dist/cli.js",
     "typecheck": "tsc --noEmit",
-    "test": "bun test"
+    "test": "bun test",
+    "compile": "bun build src/cli.ts --compile --minify --outfile bin/post-yaps"
   },
   "devDependencies": {
     "@hey-api/openapi-ts": "0.99.0",
     "@types/bun": "^1.2.17",
+    "@types/node": "^22.20.8",
     "typescript": "5.9.2"
   }
 }

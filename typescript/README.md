@@ -1,5 +1,22 @@
 # post-yaps
 
+The official TypeScript client and command-line tool for [Post Yaps](https://post.yaps.ai).
+
+## Command line
+
+```bash
+npx post-yaps setup                 # add Post Yaps to Claude Code, Codex, Cursor, VS Code, Gemini CLI, Windsurf
+npx post-yaps login                 # paste an automation key; saved readable only by you
+npx post-yaps accounts
+npx post-yaps draft "Dark mode is here." --to linkedin --to x --media ./shot.png --at 2026-12-20T09:00:00Z
+npx post-yaps schedule <post id> --yes   # publishes to real accounts
+npx post-yaps api GET /workspace    # any endpoint, JSON out
+```
+
+Every command takes `--json` for machine-readable output. `draft` never publishes; `schedule` and `queue` need `--yes` (or a typed confirmation in a terminal). `POST_YAPS_API_KEY` overrides the saved key. Run `npx post-yaps --help` for the rest.
+
+## Library
+
 The official TypeScript client for the [Post Yaps API](https://post.yaps.ai/docs/). Plan, create and schedule social posts across connected accounts. It works in Node 20+, Bun, Deno, Cloudflare Workers and other runtimes with `fetch` and Web Crypto. It has no runtime dependencies.
 
 ```bash
