@@ -7,3 +7,4 @@ __pycache__/
 typescript/bin/
 vendor/
 composer.lock
+*.gem
