@@ -23,15 +23,16 @@ export async function addIdempotencyKey(
 /**
  * Some endpoints need a JSON body even when no field is set, for example `{}`
  * for media trash and restore. Fields set by parameters win over the defaults.
+ * n8n's HTTP layer drops an empty object body, so an empty body is sent as the
+ * JSON text `{}`.
  */
-export const withBodyDefaults =
-	(defaults: IDataObject) =>
+export const withBodyDefaults = (defaults: IDataObject) =>
 	async function (
 		this: IExecuteSingleFunctions,
 		requestOptions: IHttpRequestOptions,
 	): Promise<IHttpRequestOptions> {
-		const body = (requestOptions.body ?? {}) as IDataObject;
-		requestOptions.body = { ...defaults, ...body };
+		const body = { ...defaults, ...((requestOptions.body ?? {}) as IDataObject) };
+		requestOptions.body = Object.keys(body).length ? body : '{}';
 		return requestOptions;
 	};
 
