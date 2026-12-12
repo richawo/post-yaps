@@ -151,6 +151,8 @@ user agent.
 | `skills/post-yaps/SKILL.md` | The agent skill, the same text as https://post.yaps.ai/SKILL.md |
 | `server.json` | The manifest published to the official MCP Registry |
 | `llms-install.md` | Install notes written for an agent to follow |
+| `CHANGELOG.md` | What changed in each release |
+| `CONTRIBUTING.md`, `SECURITY.md` | How to contribute, and how to report a vulnerability privately |
 
 ## Support
 
