@@ -1,8 +1,18 @@
 import { NodeConnectionTypes, type INodeType, type INodeTypeDescription } from 'n8n-workflow';
-import { postDescription } from './resources/post';
 import { accountDescription } from './resources/account';
+import { allowanceDescription } from './resources/allowance';
+import { captionDescription } from './resources/caption';
 import { deliveryDescription } from './resources/delivery';
+import { insightDescription } from './resources/insight';
 import { mediaDescription } from './resources/media';
+import { postDescription } from './resources/post';
+import { postingQueueDescription } from './resources/postingQueue';
+import { progressDescription } from './resources/progress';
+import { reviewDescription } from './resources/review';
+import { rhythmDescription } from './resources/rhythm';
+import { setupDescription } from './resources/setup';
+import { stockPhotoDescription } from './resources/stockPhoto';
+import { webhookDescription } from './resources/webhook';
 import { workspaceDescription } from './resources/workspace';
 
 export class PostYaps implements INodeType {
@@ -42,17 +52,37 @@ export class PostYaps implements INodeType {
 				noDataExpression: true,
 				options: [
 					{ name: 'Account', value: 'account' },
+					{ name: 'Allowance', value: 'allowance' },
+					{ name: 'Caption', value: 'caption' },
 					{ name: 'Delivery', value: 'delivery' },
+					{ name: 'Insight', value: 'insight' },
 					{ name: 'Media', value: 'media' },
 					{ name: 'Post', value: 'post' },
+					{ name: 'Posting Queue', value: 'postingQueue' },
+					{ name: 'Progress', value: 'progress' },
+					{ name: 'Review', value: 'review' },
+					{ name: 'Rhythm', value: 'rhythm' },
+					{ name: 'Setup', value: 'setup' },
+					{ name: 'Stock Photo', value: 'stockPhoto' },
+					{ name: 'Webhook', value: 'webhook' },
 					{ name: 'Workspace', value: 'workspace' },
 				],
 				default: 'post',
 			},
-			...postDescription,
 			...accountDescription,
+			...allowanceDescription,
+			...captionDescription,
 			...deliveryDescription,
+			...insightDescription,
 			...mediaDescription,
+			...postDescription,
+			...postingQueueDescription,
+			...progressDescription,
+			...reviewDescription,
+			...rhythmDescription,
+			...setupDescription,
+			...stockPhotoDescription,
+			...webhookDescription,
 			...workspaceDescription,
 		],
 	};
