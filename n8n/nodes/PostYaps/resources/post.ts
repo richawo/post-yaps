@@ -164,13 +164,42 @@ export const postDescription: INodeProperties[] = [
 	},
 	revisionField(['schedule', 'queue', 'review']),
 	{
-		displayName: 'Rhythm ID',
-		name: 'rhythm',
-		type: 'string',
-		default: '',
+		displayName: 'Additional Fields',
+		name: 'queueFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
 		displayOptions: show(['queue']),
-		description: 'A saved rhythm covering every account on the post. Leave empty for the default.',
-		routing: { send: { type: 'body', property: 'rhythm', value: '={{ $value || undefined }}' } },
+		options: [
+			{
+				displayName: 'Rhythm ID',
+				name: 'rhythmId',
+				type: 'string',
+				default: '',
+				description:
+					'A saved rhythm covering every account on the post. Leave out for the default rhythm. Needs Rhythm Revision.',
+				routing: { send: { type: 'body', property: 'rhythm.id' } },
+			},
+			{
+				displayName: 'Rhythm Revision',
+				name: 'rhythmRevision',
+				type: 'number',
+				default: 1,
+				typeOptions: { minValue: 1 },
+				description: 'The saved revision of that rhythm, from Rhythm → Get Many',
+				routing: { send: { type: 'body', property: 'rhythm.revision' } },
+			},
+			{
+				displayName: 'Stagger Minutes',
+				name: 'staggerMinutes',
+				type: 'number',
+				default: 0,
+				typeOptions: { minValue: 0, maxValue: 120 },
+				description:
+					"Minutes between each account's delivery. Leave out to keep the draft's saved stagger.",
+				routing: { send: { type: 'body', property: 'staggerMinutes' } },
+			},
+		],
 	},
 
 	// Get Many
