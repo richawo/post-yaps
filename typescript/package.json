@@ -1,6 +1,6 @@
 {
   "name": "post-yaps",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Social media API for AI agents and developers: schedule and publish posts to TikTok, Instagram, LinkedIn, X (Twitter), YouTube, Facebook, Pinterest, Bluesky, Mastodon, Discord and Telegram. TypeScript SDK and CLI for Post Yaps, with one-command MCP setup for Claude Code, Codex and Cursor.",
   "license": "MIT",
   "homepage": "https://post.yaps.ai/docs/",

@@ -18,7 +18,7 @@ final class Client
 {
     use Resources;
 
-    public const VERSION = '0.1.1';
+    public const VERSION = '0.1.2';
     public const DEFAULT_BASE_URL = 'https://post.yaps.ai/api/v1';
 
     private string $apiKey;
