@@ -1,11 +1,9 @@
 import { NodeConnectionTypes, type INodeType, type INodeTypeDescription } from 'n8n-workflow';
 import { postDescription } from './resources/post';
-import {
-	accountDescription,
-	deliveryDescription,
-	mediaDescription,
-	workspaceDescription,
-} from './resources/other';
+import { accountDescription } from './resources/account';
+import { deliveryDescription } from './resources/delivery';
+import { mediaDescription } from './resources/media';
+import { workspaceDescription } from './resources/workspace';
 
 export class PostYaps implements INodeType {
 	description: INodeTypeDescription = {

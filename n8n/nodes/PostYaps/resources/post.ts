@@ -1,5 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
-import { addIdempotencyKey, splitIds } from '../shared';
+import { accountOptions, addIdempotencyKey, limitField, splitIds } from '../shared';
 
 const forPost = { resource: ['post'] };
 const show = (operation: string[]) => ({ show: { ...forPost, operation } });
@@ -105,27 +105,7 @@ export const postDescription: INodeProperties[] = [
 		displayOptions: show(['create']),
 		description:
 			'Where to post. Choose from the list, or specify IDs using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
-		typeOptions: {
-			loadOptions: {
-				routing: {
-					request: { method: 'GET', url: '/channels' },
-					output: {
-						postReceive: [
-							{ type: 'rootProperty', properties: { property: 'channels' } },
-							{ type: 'filter', properties: { pass: '={{ !$responseItem.disabled }}' } },
-							{
-								type: 'setKeyValue',
-								properties: {
-									name: '={{ $responseItem.name + " (" + $responseItem.platform + ")" }}',
-									value: '={{ $responseItem.id }}',
-								},
-							},
-							{ type: 'sort', properties: { key: 'name' } },
-						],
-					},
-				},
-			},
-		},
+		typeOptions: accountOptions,
 		routing: { send: { type: 'body', property: 'channelIds' } },
 	},
 	{
@@ -194,16 +174,7 @@ export const postDescription: INodeProperties[] = [
 	},
 
 	// Get Many
-	{
-		displayName: 'Limit',
-		name: 'limit',
-		type: 'number',
-		default: 50,
-		typeOptions: { minValue: 1, maxValue: 100 },
-		displayOptions: show(['getAll']),
-		description: 'Max number of results to return',
-		routing: { send: { type: 'query', property: 'limit' }, output: { maxResults: '={{ $value }}' } },
-	},
+	limitField(show(['getAll']), 100, true),
 	{
 		displayName: 'Filters',
 		name: 'filters',
