@@ -177,6 +177,10 @@ jobs:
         with:
           ruby-version: '3.3'
       - uses: rubygems/configure-rubygems-credentials@c6ca7f4bac0e29c9bde8eeae0a0a986b27efa05f # v2.2.0
+        with:
+          # RubyGems.org account id of richawo. A pending publisher rejects the
+          # first push of a new gem unless it names the owning account.
+          owner: '258141'
       - run: |
           version="${GITHUB_REF_NAME#v}"
           if curl -sf "https://rubygems.org/api/v2/rubygems/post_yaps/versions/$version.json" >/dev/null; then echo "post_yaps $version is already on RubyGems"; exit 0; fi
