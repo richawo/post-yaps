@@ -71,13 +71,13 @@ func WithMaxRetries(n int) Option { return func(c *Client) { c.maxRetries = n } 
 func WithMaxRetryDelay(d time.Duration) Option { return func(c *Client) { c.maxRetryDelay = d } }
 
 // NewClient creates a client. An empty apiKey reads POST_YAPS_API_KEY.
-// Create a key in Post Yaps under Settings, Automation access.
+// Create a key in Post Yaps on the Agents page.
 func NewClient(apiKey string, opts ...Option) (*Client, error) {
 	if apiKey == "" {
 		apiKey = os.Getenv("POST_YAPS_API_KEY")
 	}
 	if apiKey == "" {
-		return nil, errors.New("postyaps: pass an API key or set POST_YAPS_API_KEY; create one in Post Yaps under Settings, Automation access")
+		return nil, errors.New("postyaps: pass an API key or set POST_YAPS_API_KEY; create one in Post Yaps on the Agents page")
 	}
 	c := &Client{apiKey: apiKey, baseURL: DefaultBaseURL, httpClient: &http.Client{Timeout: 60 * time.Second}, maxRetries: 2, maxRetryDelay: 60 * time.Second}
 	for _, opt := range opts {

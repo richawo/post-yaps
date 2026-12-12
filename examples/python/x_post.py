@@ -7,7 +7,7 @@ part). Thread delivery is new: check the result on X the first time you use it.
     python x_post.py --caption "Dark mode is here." --image https://example.com/shot.png --schedule
     python x_post.py --caption "$(cat thread.txt)" --thread --replies following
 
-Needs POST_YAPS_API_KEY (Post Yaps, Settings, Automation access) and a connected X account.
+Needs POST_YAPS_API_KEY (create one on the Agents page in Post Yaps) and a connected X account.
 X settings: https://post.yaps.ai/docs/platforms/#x
 """
 

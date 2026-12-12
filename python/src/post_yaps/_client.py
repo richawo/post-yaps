@@ -152,7 +152,7 @@ class _RetryTransport(httpx.BaseTransport):
 
 
 class PostYaps:
-    """The Post Yaps API. Create a key in Post Yaps under Settings → Automation access.
+    """The Post Yaps API. Create a key in Post Yaps on the Agents page.
 
     Calls that create or schedule send a fresh Idempotency-Key unless you pass
     ``idempotency_key``. Retries reuse it, so a lost response never creates a duplicate.
@@ -170,7 +170,7 @@ class PostYaps:
     ) -> None:
         key = api_key or os.environ.get("POST_YAPS_API_KEY")
         if not key:
-            raise ValueError("Pass api_key or set POST_YAPS_API_KEY. Create a key in Post Yaps under Settings → Automation access.")
+            raise ValueError("Pass api_key or set POST_YAPS_API_KEY. Create a key in Post Yaps on the Agents page.")
         #: The generated client, for calling an operation in ``post_yaps.generated`` directly (including asyncio variants).
         self.raw = AuthenticatedClient(base_url=base_url, token=key, timeout=httpx.Timeout(timeout))
         self._http = httpx.Client(

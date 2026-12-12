@@ -40,7 +40,7 @@ final class Client
     ) {
         $key = $apiKey ?? (getenv('POST_YAPS_API_KEY') ?: null);
         if ($key === null || $key === '') {
-            throw new \InvalidArgumentException('Pass an API key or set POST_YAPS_API_KEY. Create one in Post Yaps under Settings, Automation access.');
+            throw new \InvalidArgumentException('Pass an API key or set POST_YAPS_API_KEY. Create one in Post Yaps on the Agents page.');
         }
         $this->apiKey = $key;
         $this->baseUrl = rtrim($baseUrl, '/');

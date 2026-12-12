@@ -24,7 +24,7 @@ export class PostYapsApi implements ICredentialType {
 			required: true,
 			default: '',
 			description:
-				'Create one in Post Yaps under Settings, Automation access. Choose only the permissions this workflow needs.',
+				'Create one in Post Yaps on the Agents page. Choose only the permissions this workflow needs.',
 		},
 	];
 

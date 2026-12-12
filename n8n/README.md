@@ -59,7 +59,7 @@ self-hosted instance from the command line, see
 
 ## Credentials
 
-Create an automation key in Post Yaps under **Settings → Automation access**, choosing only the
+Create an automation key in Post Yaps on the **Agents** page, choosing only the
 permissions the workflow needs (for example, drafts only). In n8n, add a **Post Yaps API**
 credential and paste the key. A Post Yaps trial or plan is needed to create drafts and publish.
 

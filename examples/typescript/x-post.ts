@@ -8,7 +8,7 @@
  *   npx tsx x-post.ts --caption "Dark mode is here." --image https://example.com/shot.png --schedule
  *   npx tsx x-post.ts --caption "$(cat thread.txt)" --thread --replies following
  *
- * Needs POST_YAPS_API_KEY (Post Yaps, Settings, Automation access) and a connected X
+ * Needs POST_YAPS_API_KEY (create one on the Agents page in Post Yaps) and a connected X
  * account. X settings: https://post.yaps.ai/docs/platforms/#x
  */
 import { parseArgs } from "node:util";

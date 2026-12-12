@@ -8,7 +8,7 @@
  *   npx tsx instagram-carousel.ts https://example.com/1.jpg https://example.com/2.jpg \
  *     --caption "Swipe for the full checklist" --schedule
  *
- * Needs POST_YAPS_API_KEY (Post Yaps, Settings, Automation access).
+ * Needs POST_YAPS_API_KEY (create one on the Agents page in Post Yaps).
  * Instagram settings: https://post.yaps.ai/docs/platforms/#instagram
  */
 import { parseArgs } from "node:util";

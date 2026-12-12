@@ -25,7 +25,7 @@ script looks for, and add any settings listed for that network on the
 
 1. Create a Post Yaps account at [post.yaps.ai](https://post.yaps.ai) and connect the social
    accounts you want to post to.
-2. Create an automation key under **Settings, Automation access**. A draft-only key is enough
+2. Create an automation key on the **Agents** page. A draft-only key is enough
    until you want to schedule.
 3. Run the script:
 

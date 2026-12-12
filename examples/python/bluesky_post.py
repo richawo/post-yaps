@@ -6,7 +6,7 @@ order), saves a Bluesky draft and, with --schedule, schedules it.
     python bluesky_post.py --caption "New desk, who dis" \\
         --image https://example.com/desk.jpg --alt "A white desk by a window" --schedule
 
-Needs POST_YAPS_API_KEY (Post Yaps, Settings, Automation access) and a connected Bluesky
+Needs POST_YAPS_API_KEY (create one on the Agents page in Post Yaps) and a connected Bluesky
 account. Bluesky settings: https://post.yaps.ai/docs/platforms/#bluesky
 """
 

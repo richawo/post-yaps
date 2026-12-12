@@ -30,11 +30,11 @@ public partial class PostYapsClient
     private readonly int _maxRetries;
     private readonly TimeSpan _maxRetryDelay;
 
-    /// <summary>Creates a client. A null key reads POST_YAPS_API_KEY. Create a key in Post Yaps under Settings, Automation access.</summary>
+    /// <summary>Creates a client. A null key reads POST_YAPS_API_KEY. Create a key in Post Yaps on the Agents page.</summary>
     public PostYapsClient(string? apiKey = null, string baseUrl = DefaultBaseUrl, HttpClient? httpClient = null, int maxRetries = 2, TimeSpan? maxRetryDelay = null)
     {
         _apiKey = apiKey ?? Environment.GetEnvironmentVariable("POST_YAPS_API_KEY")
-            ?? throw new ArgumentException("Pass an API key or set POST_YAPS_API_KEY. Create one in Post Yaps under Settings, Automation access.");
+            ?? throw new ArgumentException("Pass an API key or set POST_YAPS_API_KEY. Create one in Post Yaps on the Agents page.");
         if (_apiKey.Length == 0) throw new ArgumentException("The API key is empty.");
         _baseUrl = baseUrl.TrimEnd('/');
         _http = httpClient ?? new HttpClient { Timeout = TimeSpan.FromSeconds(60) };

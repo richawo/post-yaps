@@ -8,7 +8,7 @@ without --board to list your public boards and their ids.
     python pinterest_pin.py https://example.com/pin.jpg --board 123456789 \\
         --title "Small desk setup ideas" --link https://example.com/desks --alt "A white desk by a window" --schedule
 
-Needs POST_YAPS_API_KEY (Post Yaps, Settings, Automation access) and a connected Pinterest
+Needs POST_YAPS_API_KEY (create one on the Agents page in Post Yaps) and a connected Pinterest
 account. Pinterest settings: https://post.yaps.ai/docs/platforms/#pinterest
 """
 

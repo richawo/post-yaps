@@ -28,7 +28,7 @@ Fixes go into the latest release of each package. Upgrade to the newest version 
 - `post-yaps login` stores an automation key in `~/.config/post-yaps/config.json` (`%APPDATA%` on
   Windows), with file permissions that let only you read it. `POST_YAPS_API_KEY` in the environment
   takes its place for CI.
-  Revoke keys at any time in the Post Yaps app under Settings, Automation access.
+  Revoke keys at any time in the Post Yaps app on the Agents page.
 - Every SDK includes a webhook helper that checks the signature and timestamp before you trust a
   payload.
 - Releases are built and published by GitHub Actions with trusted publishing. npm packages carry

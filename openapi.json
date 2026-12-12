@@ -1426,7 +1426,7 @@
    "bearer": {
     "type": "http",
     "scheme": "bearer",
-    "description": "A Post Yaps integration key (mill_…) created by a workspace owner in Settings → Automation access."
+    "description": "A Post Yaps integration key (mill_…) created by a workspace owner on the Agents page."
    }
   }
  },

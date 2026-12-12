@@ -9,7 +9,7 @@
  *   npx tsx youtube-short.ts https://example.com/short.mp4 --title "Dark mode in 30 seconds" \
  *     --visibility unlisted --made-for-kids no --caption "#shorts" --schedule
  *
- * Needs POST_YAPS_API_KEY (Post Yaps, Settings, Automation access) and a connected YouTube
+ * Needs POST_YAPS_API_KEY (create one on the Agents page in Post Yaps) and a connected YouTube
  * channel. YouTube settings: https://post.yaps.ai/docs/platforms/#youtube
  */
 import { parseArgs } from "node:util";

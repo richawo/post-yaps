@@ -6,7 +6,7 @@ with --schedule, schedules it for the time you give.
     python linkedin_post.py --caption "We shipped dark mode today." \\
         --image https://example.com/screenshot.png --at 2026-12-20T09:00:00Z --schedule
 
-Needs POST_YAPS_API_KEY (Post Yaps, Settings, Automation access) and a connected LinkedIn
+Needs POST_YAPS_API_KEY (create one on the Agents page in Post Yaps) and a connected LinkedIn
 profile. LinkedIn settings: https://post.yaps.ai/docs/platforms/#linkedin
 """
 

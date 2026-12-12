@@ -43,7 +43,7 @@ if (draft.issues.length === 0) {
 }
 ```
 
-Create a key in Post Yaps under **Settings → Automation access**. `new PostYaps()` reads `POST_YAPS_API_KEY` when you omit `apiKey`.
+Create a key in Post Yaps on the **Agents** page. `new PostYaps()` reads `POST_YAPS_API_KEY` when you omit `apiKey`.
 
 ## Retries and idempotency
 

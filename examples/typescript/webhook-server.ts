@@ -3,7 +3,7 @@
  *
  * A small HTTP server that checks each webhook's signature, then logs the live post URL
  * for delivery.published and the reason for delivery.failed. Create the webhook in Post
- * Yaps (Settings, Automation access, Webhooks, or POST /webhooks) and copy its whsec_ secret.
+ * Yaps (on the Agents page, or with POST /webhooks) and copy its whsec_ secret.
  *
  *   POST_YAPS_WEBHOOK_SECRET=whsec_... npx tsx webhook-server.ts
  *

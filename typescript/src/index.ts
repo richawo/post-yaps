@@ -88,7 +88,7 @@ export class PostYaps {
 
   constructor(options: PostYapsOptions = {}) {
     const apiKey = options.apiKey ?? (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.POST_YAPS_API_KEY;
-    if (!apiKey) throw new Error("Pass apiKey or set POST_YAPS_API_KEY. Create a key in Post Yaps under Settings → Automation access.");
+    if (!apiKey) throw new Error("Pass apiKey or set POST_YAPS_API_KEY. Create a key in Post Yaps on the Agents page.");
     this.client = createClient(
       createConfig({
         baseUrl: options.baseUrl ?? DEFAULT_BASE_URL,

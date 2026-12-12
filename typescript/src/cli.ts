@@ -39,7 +39,7 @@ Options
   -h, --help               This help
   -v, --version            Version
 
-Keys: POST_YAPS_API_KEY wins over the saved key. Create one in Post Yaps under Settings, Automation access.
+Keys: POST_YAPS_API_KEY wins over the saved key. Create one in Post Yaps on the Agents page.
 MCP server: ${MCP_URL}   Docs: https://post.yaps.ai/docs/
 `;
 
@@ -76,7 +76,7 @@ const json = (value: unknown) => out(JSON.stringify(value, null, 2));
 
 function client(): PostYaps {
   const { key } = resolveKey();
-  if (!key) throw new UsageError("No key yet. Run `post-yaps login`, or set POST_YAPS_API_KEY. Create a key in Post Yaps under Settings, Automation access.");
+  if (!key) throw new UsageError("No key yet. Run `post-yaps login`, or set POST_YAPS_API_KEY. Create a key in Post Yaps on the Agents page.");
   const userAgent = `post-yaps-cli/${VERSION}`;
   const tagged = ((input: RequestInfo | URL, init?: RequestInit) => {
     const request = new Request(input, init);

@@ -44,7 +44,7 @@ module PostYaps
 
     # transport: optional callable (method, url, headers, body) -> PostYaps::Response, for tests.
     def initialize(api_key: ENV["POST_YAPS_API_KEY"], base_url: DEFAULT_BASE_URL, max_retries: 2, max_retry_delay: 60, timeout: 60, transport: nil)
-      raise ArgumentError, "Pass api_key or set POST_YAPS_API_KEY. Create a key in Post Yaps under Settings, Automation access." if api_key.nil? || api_key.empty?
+      raise ArgumentError, "Pass api_key or set POST_YAPS_API_KEY. Create a key in Post Yaps on the Agents page." if api_key.nil? || api_key.empty?
 
       @api_key = api_key
       @base_url = base_url.chomp("/")

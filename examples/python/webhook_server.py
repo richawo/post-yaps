@@ -2,7 +2,7 @@
 
 A small HTTP server (standard library only) that checks each webhook's signature, then logs
 the live post URL for delivery.published and the reason for delivery.failed. Create the
-webhook in Post Yaps (Settings, Automation access, Webhooks, or POST /webhooks) and copy its
+webhook in Post Yaps (on the Agents page, or with POST /webhooks) and copy its
 whsec_ secret.
 
     POST_YAPS_WEBHOOK_SECRET=whsec_... python webhook_server.py

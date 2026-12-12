@@ -9,7 +9,7 @@
  *   npx tsx cross-post.ts --caption "We shipped dark mode. Here is what changed and why..." \
  *     --short "Dark mode is here." --image https://example.com/shot.png
  *
- * Needs POST_YAPS_API_KEY (Post Yaps, Settings, Automation access).
+ * Needs POST_YAPS_API_KEY (create one on the Agents page in Post Yaps).
  * Every network's rules: https://post.yaps.ai/docs/platforms/
  */
 import { parseArgs } from "node:util";

@@ -30,7 +30,7 @@ if draft["issues"].as_array().is_some_and(|issues| issues.is_empty()) {
 }
 ```
 
-Create a key in Post Yaps under **Settings → Automation access**.
+Create a key in Post Yaps on the **Agents** page.
 
 Every operation in the [API reference](https://post.yaps.ai/docs/reference/) has a method, grouped
 the same way as the other official clients: `client.posts().quick(..)`, `client.media().from_url(..)`,

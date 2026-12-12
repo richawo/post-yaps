@@ -8,7 +8,7 @@ inbox to finish in the app. For Direct Post, pass the privacy level the creator 
     python tiktok_carousel.py https://example.com/1.jpg https://example.com/2.jpg \\
         --caption "3 study habits that stuck" --privacy SELF_ONLY --music-consent --schedule
 
-Needs POST_YAPS_API_KEY (Post Yaps, Settings, Automation access) and a connected TikTok
+Needs POST_YAPS_API_KEY (create one on the Agents page in Post Yaps) and a connected TikTok
 account. TikTok settings: https://post.yaps.ai/docs/platforms/#tiktok
 """
 

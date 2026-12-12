@@ -31,7 +31,7 @@ if (draft.GetProperty("issues").GetArrayLength() == 0)
 }
 ```
 
-Create a key in Post Yaps under **Settings → Automation access**.
+Create a key in Post Yaps on the **Agents** page.
 
 Every operation in the [API reference](https://post.yaps.ai/docs/reference/) has a method, grouped
 the same way as the other official clients: `client.Posts.QuickAsync`, `client.Media.FromUrlAsync`,

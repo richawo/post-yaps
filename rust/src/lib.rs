@@ -79,7 +79,7 @@ pub struct Client {
 }
 
 impl Client {
-    /// Creates a client with an automation key from Post Yaps (Settings, Automation access).
+    /// Creates a client with an automation key from the Post Yaps Agents page.
     pub fn new(api_key: impl Into<String>) -> Self {
         Self {
             api_key: api_key.into(),
@@ -94,7 +94,7 @@ impl Client {
     pub fn from_env() -> Result<Self, Error> {
         match std::env::var("POST_YAPS_API_KEY") {
             Ok(key) if !key.is_empty() => Ok(Self::new(key)),
-            _ => Err(Error::Config("Set POST_YAPS_API_KEY. Create a key in Post Yaps under Settings, Automation access.".into())),
+            _ => Err(Error::Config("Set POST_YAPS_API_KEY. Create a key in Post Yaps on the Agents page.".into())),
         }
     }
 

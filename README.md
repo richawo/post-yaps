@@ -98,7 +98,7 @@ Each account gets its own result, with the network's post URL once it is live.
 - A Post Yaps account. Signing in and connecting accounts is free to try; drafting and publishing need
   the seven-day trial or a paid plan. Current prices: https://post.yaps.ai/pricing/
 - For the MCP route, a client that supports remote servers over Streamable HTTP. For the command
-  line or the libraries, an automation key from Settings, Automation access.
+  line or the libraries, an automation key from the Agents page.
 
 ## Connect an MCP client by hand
 

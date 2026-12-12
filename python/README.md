@@ -25,7 +25,7 @@ if not draft.issues:
     client.posts.schedule(draft.post.id, revision=draft.post.revision)
 ```
 
-Create a key in Post Yaps under **Settings → Automation access**. Request bodies are plain dicts with the API's field names. Responses that the contract types come back as models with snake_case attributes (`draft.next_steps`). The rest come back as dicts.
+Create a key in Post Yaps on the **Agents** page. Request bodies are plain dicts with the API's field names. Responses that the contract types come back as models with snake_case attributes (`draft.next_steps`). The rest come back as dicts.
 
 ## Retries and idempotency
 
