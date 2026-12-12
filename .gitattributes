@@ -14,3 +14,15 @@
 /.cursor-plugin export-ignore
 /php/tests export-ignore
 /examples export-ignore
+
+# Generated from openapi.json and scripts/operations.json: collapsed in diffs and left out of
+# GitHub's language stats, so the repository shows the hand-written code it is built around.
+/typescript/src/generated/** linguist-generated
+/python/src/post_yaps/generated/** linguist-generated
+/go/resources.go linguist-generated
+/php/src/Resource/** linguist-generated
+/php/src/Resources.php linguist-generated
+/ruby/lib/post_yaps/resources.rb linguist-generated
+/rust/src/resources.rs linguist-generated
+/dotnet/PostYaps/Resources.g.cs linguist-generated
+/openapi.json linguist-generated
