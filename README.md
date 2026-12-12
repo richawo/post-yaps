@@ -62,6 +62,18 @@ method names, retries that reuse the idempotency key, upload helpers and webhook
 | .NET (C#) | `dotnet add package PostYaps` | [dotnet/](dotnet/README.md) |
 | n8n | Community node `n8n-nodes-post-yaps` | [n8n/](n8n/README.md) |
 
+## Examples
+
+Copy-paste scripts in TypeScript and Python for the common jobs: a
+[TikTok photo carousel](examples/typescript/tiktok-carousel.ts), an
+[Instagram carousel](examples/typescript/instagram-carousel.ts), a
+[scheduled LinkedIn post](examples/typescript/linkedin-post.ts), an
+[X post or thread](examples/typescript/x-post.ts), a [YouTube Short](examples/typescript/youtube-short.ts),
+a [Pinterest Pin](examples/typescript/pinterest-pin.ts), a [Bluesky post with alt text](examples/typescript/bluesky-post.ts),
+[cross-posting to every account](examples/typescript/cross-post.ts) and a
+[webhook receiver](examples/typescript/webhook-server.ts). See [examples/](examples/README.md) for
+the Python versions and how to run them.
+
 ## Common questions
 
 **How do I let Claude Code, Codex or Cursor post to social media?** Run `npx post-yaps setup`. It
@@ -151,6 +163,7 @@ user agent.
 | `skills/post-yaps/SKILL.md` | The agent skill, the same text as https://post.yaps.ai/SKILL.md |
 | `server.json` | The manifest published to the official MCP Registry |
 | `llms-install.md` | Install notes written for an agent to follow |
+| `examples/` | Runnable TypeScript and Python scripts for each network, tested in CI |
 | `CHANGELOG.md` | What changed in each release |
 | `CONTRIBUTING.md`, `SECURITY.md` | How to contribute, and how to report a vulnerability privately |
 

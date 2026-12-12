@@ -13,3 +13,4 @@
 /.claude-plugin export-ignore
 /.cursor-plugin export-ignore
 /php/tests export-ignore
+/examples export-ignore
