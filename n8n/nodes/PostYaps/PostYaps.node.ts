@@ -14,6 +14,7 @@ import { setupDescription } from './resources/setup';
 import { stockPhotoDescription } from './resources/stockPhoto';
 import { webhookDescription } from './resources/webhook';
 import { workspaceDescription } from './resources/workspace';
+import { withApiErrors } from './shared';
 
 export class PostYaps implements INodeType {
 	description: INodeTypeDescription = {
@@ -44,7 +45,7 @@ export class PostYaps implements INodeType {
 				'Content-Type': 'application/json',
 			},
 		},
-		properties: [
+		properties: withApiErrors([
 			{
 				displayName: 'Resource',
 				name: 'resource',
@@ -84,6 +85,6 @@ export class PostYaps implements INodeType {
 			...stockPhotoDescription,
 			...webhookDescription,
 			...workspaceDescription,
-		],
+		]),
 	};
 }

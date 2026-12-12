@@ -1,11 +1,57 @@
 import { randomUUID } from 'crypto';
-import type {
-	IDataObject,
-	IExecuteSingleFunctions,
-	IHttpRequestOptions,
-	INodeProperties,
-	INodePropertyTypeOptions,
+import {
+	NodeApiError,
+	type IDataObject,
+	type IExecuteSingleFunctions,
+	type IHttpRequestOptions,
+	type IN8nHttpFullResponse,
+	type INodeExecutionData,
+	type INodeProperties,
+	type INodePropertyOptions,
+	type INodePropertyTypeOptions,
+	type JsonObject,
 } from 'n8n-workflow';
+
+/**
+ * The API explains a refused request as `{ "error": "..." }`. n8n only reads a
+ * `message` field, so without this a user or AI agent sees just "Bad request".
+ */
+export async function throwApiError(
+	this: IExecuteSingleFunctions,
+	items: INodeExecutionData[],
+	response: IN8nHttpFullResponse,
+): Promise<INodeExecutionData[]> {
+	if (response.statusCode < 400) return items;
+	const body = (
+		response.body && typeof response.body === 'object' ? response.body : {}
+	) as JsonObject;
+	throw new NodeApiError(this.getNode(), body, {
+		message: typeof body.error === 'string' ? body.error : undefined,
+		description: `Post Yaps API returned HTTP ${response.statusCode}`,
+		httpCode: String(response.statusCode),
+	});
+}
+
+/** Adds API error reporting to every operation of the node. */
+export const withApiErrors = (properties: INodeProperties[]): INodeProperties[] =>
+	properties.map((property) =>
+		property.name !== 'operation'
+			? property
+			: {
+					...property,
+					options: (property.options as INodePropertyOptions[]).map((option) => ({
+						...option,
+						routing: {
+							...option.routing,
+							request: { ...option.routing?.request, ignoreHttpStatusErrors: true },
+							output: {
+								...option.routing?.output,
+								postReceive: [throwApiError, ...(option.routing?.output?.postReceive ?? [])],
+							},
+						},
+					})),
+				},
+	);
 
 /**
  * Creating and scheduling require an Idempotency-Key. A fresh UUID per request
