@@ -1,8 +1,8 @@
-# Post Yaps for PHP
+# Post Yaps PHP SDK: social media API for AI agents
 
-The official PHP client for the [Post Yaps API](https://post.yaps.ai/docs/): draft, schedule and
-publish social posts to LinkedIn, X, TikTok, Instagram, Pinterest, YouTube and more. PHP 8.1+, no
-dependencies beyond the cURL and JSON extensions.
+**Post Yaps is a social media API and scheduler for AI agents.** Draft, schedule and publish posts to TikTok, Instagram, LinkedIn, X (Twitter), YouTube, Facebook Pages, Pinterest, Bluesky, Mastodon, Discord and Telegram through one API, with per-account captions, carousels, owner review and idempotent retries.
+
+This package is the official PHP SDK. PHP 8.1+, no dependencies beyond the cURL and JSON extensions. Docs: https://post.yaps.ai/docs/ · API reference: https://post.yaps.ai/docs/reference/
 
 ```bash
 composer require yaps/post-yaps

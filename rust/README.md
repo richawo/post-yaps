@@ -1,8 +1,8 @@
-# Post Yaps for Rust
+# Post Yaps Rust SDK: social media API for AI agents
 
-The official Rust client for the [Post Yaps API](https://post.yaps.ai/docs/): draft, schedule and
-publish social posts to LinkedIn, X, TikTok, Instagram, Pinterest, YouTube and more. Async, built on
-reqwest with rustls.
+**Post Yaps is a social media API and scheduler for AI agents.** Draft, schedule and publish posts to TikTok, Instagram, LinkedIn, X (Twitter), YouTube, Facebook Pages, Pinterest, Bluesky, Mastodon, Discord and Telegram through one API, with per-account captions, carousels, owner review and idempotent retries.
+
+This crate is the official async Rust SDK, built on reqwest with rustls. Docs: https://post.yaps.ai/docs/ · API reference: https://post.yaps.ai/docs/reference/
 
 ```bash
 cargo add post-yaps serde_json

@@ -1,5 +1,6 @@
-//! The official Rust client for the [Post Yaps API](https://post.yaps.ai/docs/): draft, schedule
-//! and publish social posts to connected accounts.
+//! The official Rust SDK for [Post Yaps](https://post.yaps.ai/docs/), a social media API and
+//! scheduler for AI agents: draft, schedule and publish posts to TikTok, Instagram, LinkedIn,
+//! X (Twitter), YouTube, Facebook Pages, Pinterest, Bluesky, Mastodon, Discord and Telegram.
 //!
 //! ```no_run
 //! # async fn run() -> Result<(), post_yaps::Error> {

@@ -1,8 +1,8 @@
-# Post Yaps for Ruby
+# Post Yaps Ruby SDK: social media API for AI agents
 
-The official Ruby client for the [Post Yaps API](https://post.yaps.ai/docs/): draft, schedule and
-publish social posts to LinkedIn, X, TikTok, Instagram, Pinterest, YouTube and more. Ruby 3.0+, no
-dependencies.
+**Post Yaps is a social media API and scheduler for AI agents.** Draft, schedule and publish posts to TikTok, Instagram, LinkedIn, X (Twitter), YouTube, Facebook Pages, Pinterest, Bluesky, Mastodon, Discord and Telegram through one API, with per-account captions, carousels, owner review and idempotent retries.
+
+This gem is the official Ruby SDK. Ruby 3.0+, no dependencies. Docs: https://post.yaps.ai/docs/ · API reference: https://post.yaps.ai/docs/reference/
 
 ```bash
 gem install post_yaps

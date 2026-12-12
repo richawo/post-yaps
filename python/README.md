@@ -1,6 +1,8 @@
-# post-yaps
+# Post Yaps Python SDK: social media API for AI agents
 
-The official Python client for the [Post Yaps API](https://post.yaps.ai/docs/). Plan, create and schedule social posts across connected accounts. Python 3.11+.
+**Post Yaps is a social media API and scheduler for AI agents.** Draft, schedule and publish posts to TikTok, Instagram, LinkedIn, X (Twitter), YouTube, Facebook Pages, Pinterest, Bluesky, Mastodon, Discord and Telegram through one API, with per-account captions, carousels, owner review and idempotent retries.
+
+This package is the official Python SDK, for Python 3.11+. Docs: https://post.yaps.ai/docs/ · API reference: https://post.yaps.ai/docs/reference/
 
 ```bash
 pip install post-yaps

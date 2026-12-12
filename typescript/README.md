@@ -1,6 +1,8 @@
-# post-yaps
+# Post Yaps TypeScript SDK and CLI: social media API for AI agents
 
-The official TypeScript client and command-line tool for [Post Yaps](https://post.yaps.ai).
+**Post Yaps is a social media API and scheduler for AI agents.** Draft, schedule and publish posts to TikTok, Instagram, LinkedIn, X (Twitter), YouTube, Facebook Pages, Pinterest, Bluesky, Mastodon, Discord and Telegram through one API, with per-account captions, carousels, owner review and idempotent retries.
+
+This package is the official TypeScript/JavaScript SDK and the `post-yaps` command-line tool. It runs on Node, Bun, Deno and Cloudflare Workers, and `npx post-yaps setup` connects Claude Code, Codex, Cursor, VS Code, Gemini CLI and Windsurf to the Post Yaps MCP server. Docs: https://post.yaps.ai/docs/ · API reference: https://post.yaps.ai/docs/reference/
 
 ## Command line
 

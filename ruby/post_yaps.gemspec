@@ -7,8 +7,8 @@ Gem::Specification.new do |spec|
   spec.version = PostYaps::VERSION
   spec.authors = ["Yaps"]
   spec.email = ["support@yaps.ai"]
-  spec.summary = "Official Ruby client for Post Yaps: draft, schedule and publish social posts."
-  spec.description = "Draft, schedule and publish social posts to LinkedIn, X, TikTok, Instagram, Pinterest, YouTube and more through the Post Yaps API."
+  spec.summary = "Social media API for AI agents: schedule and publish posts to TikTok, Instagram, LinkedIn, X and more. Ruby SDK for Post Yaps."
+  spec.description = "Social media API for AI agents and developers: schedule and publish posts to TikTok, Instagram, LinkedIn, X (Twitter), YouTube, Facebook, Pinterest, Bluesky, Mastodon, Discord and Telegram. Ruby SDK for Post Yaps, with per-account captions, carousels, owner review and idempotent retries."
   spec.homepage = "https://post.yaps.ai/docs/"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 3.0"

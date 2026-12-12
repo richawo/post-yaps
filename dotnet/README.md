@@ -1,8 +1,8 @@
-# Post Yaps for .NET
+# Post Yaps .NET SDK: social media API for AI agents
 
-The official .NET client for the [Post Yaps API](https://post.yaps.ai/docs/): draft, schedule and
-publish social posts to LinkedIn, X, TikTok, Instagram, Pinterest, YouTube and more. .NET 8+, no
-dependencies.
+**Post Yaps is a social media API and scheduler for AI agents.** Draft, schedule and publish posts to TikTok, Instagram, LinkedIn, X (Twitter), YouTube, Facebook Pages, Pinterest, Bluesky, Mastodon, Discord and Telegram through one API, with per-account captions, carousels, owner review and idempotent retries.
+
+This package is the official .NET (C#) SDK. .NET 8+, no dependencies. Docs: https://post.yaps.ai/docs/ · API reference: https://post.yaps.ai/docs/reference/
 
 ```bash
 dotnet add package PostYaps

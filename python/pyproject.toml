@@ -1,7 +1,7 @@
 [project]
 name = "post-yaps"
 version = "0.1.0"
-description = "Official Python client for the Post Yaps API: schedule and publish social posts across connected accounts."
+description = "Social media API for AI agents and developers: schedule and publish posts to TikTok, Instagram, LinkedIn, X (Twitter), YouTube, Facebook, Pinterest, Bluesky, Mastodon, Discord and Telegram. Python SDK for Post Yaps."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
@@ -9,7 +9,20 @@ dependencies = [
   "httpx>=0.23.0,<1",
   "attrs>=22.2.0",
 ]
-keywords = ["post-yaps", "social-media", "scheduler", "social-media-api", "tiktok", "instagram", "linkedin", "mcp", "ai-agents", "sdk"]
+keywords = ["post-yaps", "social-media", "social-media-api", "social-media-scheduler", "schedule-posts", "ai-agents", "mcp", "tiktok", "tiktok-api", "instagram", "instagram-api", "linkedin", "linkedin-api", "twitter", "x", "youtube", "facebook", "pinterest", "bluesky", "mastodon", "carousel", "sdk"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Communications",
+  "Topic :: Internet :: WWW/HTTP",
+  "Topic :: Office/Business :: Scheduling",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
 
 [project.urls]
 Homepage = "https://post.yaps.ai/docs/"

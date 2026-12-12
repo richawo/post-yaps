@@ -1,5 +1,7 @@
-// Package postyaps is the official Go client for the Post Yaps API: draft,
-// schedule and publish social posts to connected accounts.
+// Package postyaps is the official Go SDK for Post Yaps, a social media API and
+// scheduler for AI agents: draft, schedule and publish posts to TikTok,
+// Instagram, LinkedIn, X (Twitter), YouTube, Facebook Pages, Pinterest,
+// Bluesky, Mastodon, Discord and Telegram through one API.
 //
 //	client, err := postyaps.NewClient("") // reads POST_YAPS_API_KEY
 //	channels, err := client.Channels.List(ctx)
