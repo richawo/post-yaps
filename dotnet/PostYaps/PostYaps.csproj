@@ -6,7 +6,7 @@
     <LangVersion>latest</LangVersion>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <PackageId>PostYaps</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Authors>Yaps</Authors>
     <Description>Social media API for AI agents and developers: schedule and publish posts to TikTok, Instagram, LinkedIn, X (Twitter), YouTube, Facebook, Pinterest, Bluesky, Mastodon, Discord and Telegram. .NET (C#) SDK for Post Yaps.</Description>
     <PackageTags>post-yaps;social-media;social-media-api;social-media-scheduler;schedule-posts;ai-agents;mcp;tiktok;tiktok-api;instagram;instagram-api;linkedin;linkedin-api;twitter;x;youtube;facebook;pinterest;bluesky;mastodon;carousel;sdk;csharp;dotnet</PackageTags>

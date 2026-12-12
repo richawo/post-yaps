@@ -18,7 +18,7 @@ namespace PostYaps;
 public partial class PostYapsClient
 {
     /// <summary>The client version, sent in the User-Agent header.</summary>
-    public const string Version = "0.1.0";
+    public const string Version = "0.1.1";
 
     /// <summary>The production API.</summary>
     public const string DefaultBaseUrl = "https://post.yaps.ai/api/v1";

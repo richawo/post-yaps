@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-post-yaps",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n node for Post Yaps, the social media API for AI agents: schedule and publish posts to TikTok, Instagram, LinkedIn, X (Twitter), YouTube, Facebook, Pinterest, Bluesky, Mastodon, Discord and Telegram from workflows and AI Agent nodes.",
 	"license": "MIT",
 	"homepage": "https://post.yaps.ai/docs/",
