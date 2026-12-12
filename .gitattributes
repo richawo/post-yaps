@@ -1,7 +1,7 @@
 # Keep the Composer download to the PHP client: Packagist installs from GitHub's archive of a tag.
+# n8n/ stays in the archive: n8n's verification scanner lints the node source from it.
 /typescript export-ignore
 /python export-ignore
-/n8n export-ignore
 /go export-ignore
 /ruby export-ignore
 /rust export-ignore
