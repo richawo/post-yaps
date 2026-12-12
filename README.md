@@ -1,26 +1,94 @@
-# Post Yaps for AI agents
+# Post Yaps: social media API and scheduler for AI agents
 
 ![Post Yaps](assets/post-yaps-400.png)
 
-Draft, review, schedule and publish social posts to connected accounts on 11 networks.
+**[Post Yaps](https://post.yaps.ai) is a social media scheduling API, MCP server and CLI built for AI
+agents.** An agent drafts a post once, tailors it per account, and Post Yaps schedules and publishes
+it to TikTok, Instagram, LinkedIn, X (Twitter), YouTube, Facebook Pages, Pinterest, Bluesky,
+Mastodon, Discord and Telegram through each network's official API.
 
-[Post Yaps](https://post.yaps.ai) is a social publishing workspace. This repository holds the
-configuration that connects an AI agent to it: the address of the hosted MCP server, plugin manifests
-for the clients that read them, and the agent skill. It contains no product source code, and nothing
-here runs on your machine.
+This repository is everything that runs on your side, MIT licensed: SDKs for TypeScript, Python, Go,
+PHP, Ruby, Rust and .NET, the `post-yaps` command-line tool, an n8n node, and the plugin files that
+connect Claude Code, Codex, Cursor, VS Code, Gemini CLI and Windsurf to the hosted MCP server.
 
-With it, an agent can draft posts for several accounts at once, attach images and video, tailor the
-caption per network, ask the workspace owner to review, schedule the approved revision, and read what
-happened to each delivery. Publishing is available on LinkedIn, X, Pinterest, Discord, Telegram,
-TikTok, Instagram, Facebook Pages, YouTube, Bluesky and Mastodon.
+## Why agents use it
+
+- **One API for 11 networks.** Up to 30 accounts per post, with a separate caption and settings for
+  each account. Images, video and multi-image carousels.
+- **Safe to leave running.** Keys can be limited to drafting. The workspace owner can review a post
+  before it goes out. Every create and schedule call takes an idempotency key, so a retry never posts
+  twice. Official platform APIs only: no browser automation or shared passwords.
+- **Carousels built in.** The Post Yaps app includes a carousel studio, and the API publishes
+  multi-image carousels to TikTok, Instagram and the other networks that support them.
+- **Works where agents already are.** A hosted MCP server with OAuth sign-in, an agent skill, a CLI
+  with JSON output, typed SDKs and webhooks for delivery results.
+- **Priced by posts sent, not accounts connected.** Plans and limits: https://post.yaps.ai/pricing/
+
+## Install
+
+| Where | Command |
+| --- | --- |
+| Any AI tool on this machine | `npx post-yaps setup` |
+| Homebrew | `brew install richawo/tap/post-yaps` |
+| macOS or Linux | `curl -fsSL https://post.yaps.ai/install.sh \| sh` |
+| Node, Bun, Deno, Workers | `npm install post-yaps` |
+| Python | `pip install post-yaps` or `uv add post-yaps` |
+
+`post-yaps setup` adds the MCP server to Claude Code, Codex CLI, Gemini CLI, Cursor, VS Code and
+Windsurf if it finds them, and tells you how to add it to the Claude app. Each tool signs in to Post
+Yaps the first time it connects, so no key is written to disk.
+
+```bash
+post-yaps login                       # paste an automation key, for scripts and CI
+post-yaps accounts
+post-yaps draft "Dark mode is here." --to linkedin --to x --media ./shot.png --at 2026-12-20T09:00:00Z
+post-yaps schedule <post id> --yes    # publishes to real accounts
+post-yaps api GET /workspace          # any endpoint, JSON out
+```
+
+## SDKs
+
+Every SDK covers the whole [API reference](https://post.yaps.ai/docs/reference/) with the same
+method names, retries that reuse the idempotency key, upload helpers and webhook verification.
+
+| Language | Install | Docs |
+| --- | --- | --- |
+| TypeScript / JavaScript | `npm install post-yaps` | [typescript/](typescript/README.md) |
+| Python | `pip install post-yaps` | [python/](python/README.md) |
+| Go | `go get github.com/richawo/post-yaps/go` | [go/](go/README.md) |
+| PHP | `composer require yaps/post-yaps` | [php/](php/README.md) |
+| Ruby | `gem install post_yaps` | [ruby/](ruby/README.md) |
+| Rust | `cargo add post-yaps` | [rust/](rust/README.md) |
+| .NET (C#) | `dotnet add package PostYaps` | [dotnet/](dotnet/README.md) |
+| n8n | Community node `n8n-nodes-post-yaps` | [n8n/](n8n/README.md) |
+
+## Common questions
+
+**How do I let Claude Code, Codex or Cursor post to social media?** Run `npx post-yaps setup`. It
+adds the Post Yaps MCP server to each tool it finds. The first time the agent connects, you sign in
+and choose whether it may only read, draft, or draft and schedule.
+
+**Is there an API to schedule TikTok and Instagram carousels?** Yes. Upload the images, or import
+them from URLs, then create one post with the media in order and schedule it. See
+https://post.yaps.ai/docs/posts/ and https://post.yaps.ai/docs/media/
+
+**How do I stop an agent posting twice when it retries?** Send the same `Idempotency-Key` on the
+retry. The SDKs do this for you and replay the original result instead of creating a second post.
+
+**Can an agent publish without a human checking?** Only if you allow it. Keys and MCP sessions can be
+limited to drafts, and a workspace can require owner approval before anything is published.
+
+**How do I know a post actually went out?** Read the post's deliveries, or subscribe to webhooks.
+Each account gets its own result, with the network's post URL once it is live.
 
 ## What you need
 
 - A Post Yaps account. Signing in and connecting accounts is free to try; drafting and publishing need
   the seven-day trial or a paid plan. Current prices: https://post.yaps.ai/pricing/
-- An MCP client that supports remote servers over Streamable HTTP.
+- For the MCP route, a client that supports remote servers over Streamable HTTP. For the command
+  line or the libraries, an automation key from Settings, Automation access.
 
-## Connect
+## Connect an MCP client by hand
 
 The server is at:
 
@@ -57,9 +125,10 @@ The skill alone installs with `npx skills add https://post.yaps.ai`.
 
 ## What leaves your machine
 
-Only what the agent sends in a tool call: the text of your drafts, the public URLs of media you ask it
-to import, and the settings you choose. These go to `post.yaps.ai` over HTTPS and nowhere else. This
-repository adds no telemetry.
+Only what you or the agent send: the text of your drafts, the media you upload or the public URLs you
+ask it to import, and the settings you choose. These go to `post.yaps.ai` over HTTPS and nowhere else.
+The clients add no telemetry; the command-line tool identifies itself with a `post-yaps-cli/<version>`
+user agent.
 
 - Privacy policy: https://post.yaps.ai/privacy/
 - Terms: https://post.yaps.ai/terms/
@@ -69,6 +138,12 @@ repository adds no telemetry.
 
 | File | For |
 | --- | --- |
+| `typescript/` | The `post-yaps` npm package: client library and command-line tool |
+| `python/` | The `post-yaps` PyPI package |
+| `go/`, `php/`, `ruby/`, `rust/`, `dotnet/` | The Go module, Composer, RubyGems, crates.io and NuGet packages |
+| `n8n/` | The `n8n-nodes-post-yaps` community node |
+| `openapi.json` | The API contract the SDKs are generated from (`bun scripts/generate.ts`, `bun scripts/generate-clients.ts`) |
+| `install.sh` | The macOS and Linux installer for the command-line tool |
 | `.mcp.json` | Claude Code and any client that reads a project MCP file |
 | `.claude-plugin/` | Claude Code plugin and marketplace manifests |
 | `.cursor-plugin/`, `mcp.json` | Cursor plugin manifest and its MCP file |
@@ -84,5 +159,4 @@ Email support@yaps.ai, or see https://post.yaps.ai/support/. Post Yaps is made b
 
 ## Licence
 
-MIT, for the files in this repository. The Post Yaps service itself is a paid hosted product and is
-not open source.
+MIT, for everything in this repository. The Post Yaps service itself is a paid hosted product.
