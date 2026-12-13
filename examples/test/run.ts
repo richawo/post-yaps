@@ -110,6 +110,12 @@ const server = Bun.serve({
   },
 });
 
+// Start Python from the project's environment directly: killing a `uv run` wrapper can leave
+// its Python child running, which kept the webhook server's pipe open and hung CI.
+const sync = Bun.spawnSync(["uv", "sync", "--quiet", "--project", `${root}python`]);
+if (sync.exitCode !== 0) throw new Error(`uv sync failed: ${sync.stderr.toString()}`);
+const python = `${root}python/.venv/bin/python`;
+
 const env = { ...process.env, POST_YAPS_API_KEY: "test_key", POST_YAPS_BASE_URL: `http://localhost:${server.port}/api/v1` };
 const image = "https://example.com/1.jpg";
 const cases: { name: string; args: string[]; expect: string[] }[] = [
@@ -132,8 +138,8 @@ for (const language of ["typescript", "python"] as const) {
     const before = problems.length;
     const command = language === "typescript"
       ? ["bun", `${root}examples/typescript/${testCase.name}.ts`, ...testCase.args]
-      : ["uv", "run", "--quiet", "--project", `${root}python`, "python", `${root}examples/python/${testCase.name.replaceAll("-", "_")}.py`, ...testCase.args];
-    const run = Bun.spawnSync(command, { env, cwd: `${root}examples/${language}` });
+      : [python, `${root}examples/python/${testCase.name.replaceAll("-", "_")}.py`, ...testCase.args];
+    const run = Bun.spawnSync(command, { env, cwd: `${root}examples/${language}`, timeout: 60_000 });
     const seen = requests.map((request) => `${request.method} ${request.path}`);
     const ok = run.exitCode === 0 && problems.length === before && JSON.stringify(seen) === JSON.stringify(testCase.expect);
     console.log(`${ok ? "ok  " : "FAIL"} ${language} ${testCase.name} ${testCase.args.join(" ")}`);
@@ -152,25 +158,27 @@ for (const language of ["typescript", "python"] as const) {
   const port = String(40000 + Math.floor(Math.random() * 20000));
   const command = language === "typescript"
     ? ["bun", `${root}examples/typescript/webhook-server.ts`]
-    : ["uv", "run", "--quiet", "--project", `${root}python`, "python", `${root}examples/python/webhook_server.py`];
+    : [python, `${root}examples/python/webhook_server.py`];
   const child = Bun.spawn(command, { env: { ...env, POST_YAPS_WEBHOOK_SECRET: secret, PORT: port }, cwd: `${root}examples/${language}`, stdout: "pipe", stderr: "pipe" });
   const body = JSON.stringify({ type: "delivery.published", createdAt: new Date().toISOString(), data: { provider: "linkedin", remoteUrl: "https://www.linkedin.com/feed/update/1" } });
   const timestamp = String(Math.floor(Date.now() / 1000));
   const signature = "v1=" + createHmac("sha256", secret).update(`${timestamp}.${body}`).digest("hex");
   const send = (sig: string) => fetch(`http://localhost:${port}/`, { method: "POST", body, headers: { "content-type": "application/json", "post-yaps-timestamp": timestamp, "post-yaps-signature": sig, "post-yaps-delivery": "d1" } }).then((response) => response.status).catch(() => 0);
   let accepted = 0;
-  for (let attempt = 0; attempt < 50 && accepted === 0; attempt++) {
+  for (let attempt = 0; attempt < 150 && accepted === 0; attempt++) {
     accepted = await send(signature);
     if (accepted === 0) await Bun.sleep(200);
   }
   const rejected = await send(signature.replace(/.$/, (c) => (c === "0" ? "1" : "0")));
-  child.kill();
-  const output = await new Response(child.stdout).text();
+  child.kill("SIGKILL");
+  await child.exited;
+  const output = await Promise.race([new Response(child.stdout).text(), Bun.sleep(5_000).then(() => "(no output within 5 s)")]);
   const ok = accepted === 204 && rejected === 401 && output.includes("Published on linkedin: https://www.linkedin.com/feed/update/1");
   console.log(`${ok ? "ok  " : "FAIL"} ${language} webhook-server`);
   if (!ok) {
     failed++;
-    console.log(`  signed: ${accepted}, tampered: ${rejected}\n  ${output.trim()}\n  ${(await new Response(child.stderr).text()).trim()}`);
+    const errors = await Promise.race([new Response(child.stderr).text(), Bun.sleep(5_000).then(() => "")]);
+    console.log(`  signed: ${accepted}, tampered: ${rejected}\n  ${output.trim()}\n  ${errors.trim()}`);
   }
 }
 
